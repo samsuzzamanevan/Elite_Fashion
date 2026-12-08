@@ -1,5 +1,6 @@
 import React from 'react'
 import cloth from '../assets/cloth.jpeg'
+import { Link } from 'react-router-dom'
 
 function Products() {
   return (
@@ -104,7 +105,8 @@ function Products() {
 
 
 
-
+      <Link to={"/inputfield"}><button>back</button></Link>
+    
 
 
 
