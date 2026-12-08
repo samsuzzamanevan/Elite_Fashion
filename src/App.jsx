@@ -14,6 +14,7 @@ function App() {
   const router = createBrowserRouter(
     createRoutesFromElements(
       <Route>
+        <Route path='/' element={<Products/>}></Route>
         <Route path="/products" element={<Products />}></Route>
         <Route path="/inputfield" element={<InputField />}></Route>
       </Route>

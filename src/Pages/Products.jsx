@@ -4,43 +4,6 @@ import cloth from '../assets/cloth.jpeg'
 function Products() {
   return (
     <>
-
-
-
-{/* 
-
-      <div className="exact-card">
-        <img
-          className="exact-image"
-          src={cloth}
-          alt="Product 507"
-        />
-
-        <div className="exact-content">
-          <h2>Code no : 507</h2>
-
-          <h3>Product detail</h3>
-
-          <div className="exact-details">
-            <p>{`1) 4 colors`}</p>
-            <p>{`2)solid pant`}</p>
-            <p>{`3)printed orna`}</p>
-            <p>{`4) price:820`}</p>
-            <p>{`5) collected from Gazi`}</p>
-          </div>
-
-          <div className="exact-actions">
-            <button>Edit</button>
-            <button>Delete</button>
-          </div>
-        </div>
-      </div> */}
-
-
-
-
-
-
   
     <div className="w-[320px] overflow-hidden rounded-[18px] border border-[#eee] bg-white font-[Arial] text-[#202124] shadow-[0_8px_30px_rgba(0,0,0,0.07)] mx-auto">
 
