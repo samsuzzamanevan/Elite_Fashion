@@ -7,6 +7,7 @@ import {
 } from "react-router-dom";
 import Products from './Pages/Products';
 import InputField from './Pages/InputField';
+import Search from './Pages/Search';
 
 function App() {
 
@@ -15,8 +16,8 @@ function App() {
     createRoutesFromElements(
       <Route>
         <Route path='/' element={<Products/>}></Route>
-        <Route path="/products" element={<Products />}></Route>
         <Route path="/inputfield" element={<InputField />}></Route>
+        <Route path='/search' element={<Search/>}></Route>
       </Route>
     )
   );
