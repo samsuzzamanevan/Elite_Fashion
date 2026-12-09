@@ -32,7 +32,7 @@ function Products() {
 
 
 
-      {/* <div className="w-9/10 overflow-hidden rounded-[18px] border border-[#eee] bg-white font-[Arial] text-[#202124] shadow-[0_8px_30px_rgba(0,0,0,0.07)] mx-auto py-4">
+      <div className="w-9/10 overflow-hidden rounded-[18px] border border-[#eee] bg-white font-[Arial] text-[#202124] shadow-[0_8px_30px_rgba(0,0,0,0.07)] mx-auto py-4">
 
       
       <div className="mx-auto relative w-50 lg:w-60 xl:w-70 2xl:w-80 h-60.5 lg:h-70.5 xl:h-80.5 2xl:h-90.5 bg-[#f7f7f7] p-3">
@@ -117,7 +117,7 @@ function Products() {
         </div>
 
       </div>
-    </div> */}
+    </div>
 
 
 
