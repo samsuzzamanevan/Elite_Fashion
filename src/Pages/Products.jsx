@@ -11,18 +11,22 @@ function Products() {
     <>
 
 
-      <div className='flex items-center justify-between px-3 py-6 bg-[#cee2ff]'>
-        <div className='flex gap-x-1.5 items-center'>
+      <div className='flex items-center justify-between px-3 py-6 bg-[#076affc7]'>
+        <div className='flex gap-x-2 items-center'>
           <div className='w-10 h-10'>
-          <img src={logo} className='w-full h-full' alt="" />
+            <img src={logo} className='rounded-md w-full h-full' alt="" />
           </div>
-          <h1 className=' font-[Courgette] text-3xl font-bold text-[#002c5e]'>Elite_Fasion</h1>
+          <div>
+              <h1 className=' font-[inter] text-3xl font-semibold text-[#fbfbfb]'>Elite_Fasion</h1>
+          <p className='font-[inter] text-base text-[#484040]'>Elegance in Every Style. </p>
+          </div>
+        
         </div>
         <div className='flex items-center gap-x-3'>
-          <FaSearch className='text-2xl text-[#1e2b53fa]' />
-          <FaBars className='text-2xl font-bold text-[#585858b7]'/>
+          <FaSearch className='text-2xl text-[#fdfdfefa]' />
+          <FaBars className='text-2xl font-bold text-[#f6f7fafa]' />
         </div>
-       
+
       </div>
 
 
