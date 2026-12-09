@@ -6,9 +6,9 @@ function Products() {
   return (
     <>
   
-    <div className=''>
+    
       
-    <div className="w-9/10 overflow-hidden rounded-[18px] border border-[#eee] bg-white font-[Arial] text-[#202124] shadow-[0_8px_30px_rgba(0,0,0,0.07)] mx-auto">
+    <div className="w-9/10 overflow-hidden rounded-[18px] border border-[#eee] bg-white font-[Arial] text-[#202124] shadow-[0_8px_30px_rgba(0,0,0,0.07)] mx-auto py-4">
 
       {/* Image */}
       <div className="mx-auto relative w-50 lg:w-60 xl:w-70 2xl:w-80 h-60.5 lg:h-70.5 xl:h-80.5 2xl:h-90.5 bg-[#f7f7f7] p-3">
@@ -20,7 +20,7 @@ function Products() {
       </div>
 
       {/* Content */}
-      <div className="p-4">
+      <div className="pt-4 px-4">
 
         <span className="mx-auto block w-12.5 rounded-sm bg-[#fefefe] px-3 py-1 text-center text-lg font-semibold text-[#222] shadow-[0_0_15px_rgba(0,0,0,0.2)]">
           507
@@ -94,7 +94,7 @@ function Products() {
 
       </div>
     </div>
-    </div>
+    
 
 
  
