@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import cloth from '../assets/cloth.jpeg'
 import { Link } from 'react-router-dom'
 import { FaSearch } from "react-icons/fa";
@@ -7,6 +7,12 @@ import logo from '../assets/logo.jpeg'
 
 
 function Products() {
+
+  let [nav, setNav] = useState(false)
+
+
+
+
   return (
     <>
 
@@ -17,22 +23,38 @@ function Products() {
             <img src={logo} className='rounded-md w-full h-full' alt="" />
           </div>
           <div>
-              <h1 className=' font-[inter] text-3xl font-semibold text-[#fbfbfb]'>Elite_Fasion</h1>
-          <p className='font-[inter] text-base text-[#484040]'>Elegance in Every Style. </p>
+            <h1 className=' font-[inter] text-3xl font-semibold text-[#fbfbfb]'>Elite_Fasion</h1>
+            <p className='font-[inter] text-base text-[#484040]'>Elegance in Every Style. </p>
           </div>
-        
+
         </div>
         <div className='flex items-center gap-x-3'>
           <FaSearch className='text-xl text-[#fdfdfefa]' />
-          <FaBars className='text-xl font-bold text-[#f6f7fafa]' />
+          <FaBars className='text-xl font-bold text-[#f6f7fafa]' onClick={() => setNav(!nav)} />
         </div>
 
       </div>
 
+       <div className={`${nav ? "max-h-75 opacity-100" : 'max-h-0 opacity-0'}  overflow-hidden  transition-all duration-500 ease-in-out`}>
+            <ul className='font-[inter] text-base font-medium text-blue-500 bg-blue-100 flex flex-col gap-y-2.5 items-center py-6.5'>
+              <li className='bg-blue-300 inline-block w-50 text-center py-1.5 rounded-md cursor-pointer'>Home</li>
+              <li className='bg-blue-300 inline-block w-50 text-center py-1.5 rounded-md cursor-pointer'>All Collection</li>
+              <li className='bg-blue-300 inline-block w-50 text-center py-1.5 rounded-md cursor-pointer'>Search by Code</li>
+              <li className='bg-blue-300 inline-block w-50 text-center py-1.5 rounded-md cursor-pointer'>Add New Collection</li>
+              <li className='bg-blue-300 inline-block w-50 text-center py-1.5 rounded-md cursor-pointer'>Settings</li>
+            </ul>
+          </div>
+        
+      
 
 
 
-      <div className="w-9/10 overflow-hidden rounded-[18px] border border-[#eee] bg-white font-[Arial] text-[#202124] shadow-[0_8px_30px_rgba(0,0,0,0.07)] mt-10 mx-auto py-7">
+
+
+
+
+
+      {/* <div className="w-9/10 overflow-hidden rounded-[18px] border border-[#eee] bg-white font-[Arial] text-[#202124] shadow-[0_8px_30px_rgba(0,0,0,0.07)] mt-10 mx-auto py-7">
 
       
       <div className="mx-auto relative w-50 lg:w-60 xl:w-70 2xl:w-80 h-60.5 lg:h-70.5 xl:h-80.5 2xl:h-90.5 bg-[#f7f7f7] p-3">
@@ -117,7 +139,7 @@ function Products() {
         </div>
 
       </div>
-    </div>
+    </div> */}
 
 
 
