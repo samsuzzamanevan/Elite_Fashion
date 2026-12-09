@@ -23,8 +23,8 @@ function Products() {
         
         </div>
         <div className='flex items-center gap-x-3'>
-          <FaSearch className='text-2xl text-[#fdfdfefa]' />
-          <FaBars className='text-2xl font-bold text-[#f6f7fafa]' />
+          <FaSearch className='text-xl text-[#fdfdfefa]' />
+          <FaBars className='text-xl font-bold text-[#f6f7fafa]' />
         </div>
 
       </div>
