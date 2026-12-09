@@ -3,7 +3,7 @@ import cloth from '../assets/cloth.jpeg'
 
 function InputField() {
   return (
-    <div className='w-9/10 lg:w-6/10 xl:w-5/10 2xl:w-4/10 bg-blue-50 flex flex-col gap-y-7 items-center mx-auto mt-10 py-12 px-2 rounded-2xl'>
+    <div className=' lg:w-6/10 xl:w-5/10 2xl:w-4/10 bg-blue-50 flex flex-col gap-y-7 items-center mx-auto  py-12 px-2 rounded-2xl'>
       <h1 className='font-[inter] font-semibold text-[26px]'>Information Box</h1>
       <div className='w-full flex flex-col items-center'>
         <label className='w-40 h-40 rounded-md bg-red-200' htmlFor="image">
