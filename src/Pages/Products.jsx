@@ -11,7 +11,7 @@ function Products() {
     <>
 
 
-      <div className='flex items-center justify-between px-3 py-6 bg-[#076affc7]'>
+      <div className='flex items-center justify-between px-3 py-2 bg-[#076affc7]'>
         <div className='flex gap-x-2 items-center'>
           <div className='w-10 h-10'>
             <img src={logo} className='rounded-md w-full h-full' alt="" />
