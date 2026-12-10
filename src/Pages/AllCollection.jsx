@@ -1,22 +1,133 @@
 import React, { useState } from 'react'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import Navbar from '../Layouts/Navbar'
 import { RxCross1 } from "react-icons/rx";
+import { getDatabase, ref, remove, set } from 'firebase/database';
+import Box from '@mui/material/Box';
+import Modal from '@mui/material/Modal';
+import { toast, ToastContainer } from 'react-toastify';
+import { CircularProgress } from 'react-loader-spinner';
 
 
 function AllCollection() {
 
+    const style = {
+        position: 'absolute',
+        top: '50%',
+        left: '50%',
+        transform: 'translate(-50%, -50%)',
+        width: 300,
+        bgcolor: 'background.paper',
+        boxShadow: 24,
+        p: 4,
+        borderRadius: "12px"
+    };
+    let db = getDatabase()
+
     let arr = useSelector(state => state.name.value)
-    console.log(arr)
+
     let [vis, setVis] = useState(false)
     let [index, setIndex] = useState('')
 
     let vCard = (index) => {
         setIndex(index)
         setVis(true)
+        console.log(arr[index].Image)
+    }
+
+    const dispatch = useDispatch()
+
+    let deletePro = (id) => {
+        setLoader(true)
+        remove(ref(db, 'informations/' + id))
+            .then(() => {
+                setLoader(false)
+                toast.success("successfully removed")
+            })
+            .catch(() => {
+                toast.error("something went wrong")
+            })
+        setVis(false)
+    }
+
+    let [editimg, setEditimg] = useState(null)
+    let [editcode, setEditcode] = useState('')
+    let [editcolors, setEditcolors] = useState('')
+    let [editpant, setEditpant] = useState('')
+    let [editorna, setEditorna] = useState('')
+    let [editcollect, setEditcollect] = useState('')
+    let [editprice, setEditprice] = useState('')
+    let [id, setId] = useState('')
+    let [loader, setLoader] = useState(false)
+
+
+    let edit = (id) => {
+        setId(id)
+        arr.find(item => {
+            if (item.id === id) {
+                setEditimg(item.Image)
+                setEditcode(item.Code)
+                setEditcolors(item.Colors)
+                setEditpant(item.Pant)
+                setEditorna(item.Orna)
+                setEditcollect(item.Collect)
+                setEditprice(item.Price)
+            }
+            return
+        })
+        handleOpen()
     }
 
 
+    let [preimg, setPreimg] = useState(null)
+
+    let colimgfret = (e) => {
+        setPreimg(URL.createObjectURL(e.target.files[0]))
+        let formdata = new FormData()
+        formdata.append("file", e.target.files[0])
+        formdata.append("upload_preset", 'EliteFashiion')
+        fetch("https://api.cloudinary.com/v1_1/z7dn9zdp/image/upload", {
+            method: "POST",
+            body: formdata
+        })
+            .then((res) => res.json())
+            .then(res => setEditimg(res.secure_url))
+    }
+
+
+    const [open, setOpen] = React.useState(false);
+    const handleOpen = () => setOpen(true);
+    const handleClose = () => {
+        setOpen(false)
+        setPreimg(null)
+    };
+
+
+
+    let update = () => {
+        console.log(editimg, editcode, editcolors, editpant, editorna, editcollect, editprice)
+        console.log("Image:", editimg)
+        console.log("ID:", id)
+        setLoader(true)
+        set(ref(db, 'informations/' + id), {
+            Image: editimg || null,
+            Code: editcode,
+            Colors: editcolors,
+            Pant: editpant,
+            Orna: editorna,
+            Price: editprice,
+            Collect: editcollect
+        })
+            .then(() => {
+                handleClose()
+                setLoader(false)
+                toast.success("Successfully Updated")
+            })
+            .catch(() => {
+                toast.error("Something Went Wrong")
+                setLoader(false)
+            })
+    }
 
     return (
         <>
@@ -43,9 +154,9 @@ function AllCollection() {
                     vis
                         ?
                         <div className='absolute w-full top-0 right-0'>
-                            
-                            <div className='bg-blue-950 inline-block p-2 rounded-full absolute top-0 right-3' onClick={()=> setVis(false)}>
-                                <RxCross1 className='text-white'/>
+
+                            <div className='bg-blue-950 inline-block p-2 rounded-full absolute top-0 right-3' onClick={() => setVis(false)}>
+                                <RxCross1 className='text-white' />
                             </div>
                             <div className="w-9/10 overflow-hidden rounded-[18px] border border-[#eee] bg-white font-[Arial] text-[#202124] shadow-[0_8px_30px_rgba(0,0,0,0.07)] my-6 mx-auto py-7">
 
@@ -123,8 +234,8 @@ function AllCollection() {
                                     <div className="mt-3 flex gap-3 justify-center">
 
 
-                                        <button className='h-9.5 px-10 align-middle text-base bg-[#b6b6fa79] font-semibold text-blue-500 font-[inter] rounded-md '>Edit</button>
-                                        <button className='h-9.5 px-10 align-middle text-base bg-[#fff0f0] text-[#e53935] font-semibold font-[inter] rounded-md '>Delete</button>
+                                        <button className='h-9.5 px-10 align-middle text-base bg-[#b6b6fa79] font-semibold text-blue-500 font-[inter] rounded-md ' onClick={() => edit(arr[index].id)}>Edit</button>
+                                        <button className='h-9.5 px-10 align-middle text-base bg-[#fff0f0] text-[#e53935] font-semibold font-[inter] rounded-md ' onClick={() => deletePro(arr[index].id)}>Delete</button>
 
 
 
@@ -139,7 +250,56 @@ function AllCollection() {
             </div>
 
 
+            <Modal
+                keepMounted
+                open={open}
+                aria-labelledby="keep-mounted-modal-title"
+                aria-describedby="keep-mounted-modal-description"
+            >
+                <Box sx={style}>
+                    <div className='flex items-center flex-col gap-y-5'>
+                        <div>
+                            <div className='w-10/10 h-60 overflow-hidden'>
+                                <img src={preimg ? preimg : editimg} alt="" className='w-full h-full object-cover object-top' />
+                            </div>
+                            <label htmlFor="image" className='py-1 px-2.5 bg-blue-500 text-white'>Upload a image</label>
+                            <input type="file" id='image' className='hidden!' onChange={(e) => colimgfret(e)} />
+                        </div>
 
+                        <input type="number" name="" id="" placeholder='Code Number' value={editcode} onChange={(e) => setEditcode(e.target.value)} />
+                        <input type="number" name="" id="" placeholder='Colors' value={editcolors} onChange={(e) => setEditcolors(e.target.value)} />
+                        <input type="text" name="" id="" placeholder='Pant' value={editpant} onChange={(e) => setEditpant(e.target.value)} />
+                        <input type="text" name="" id="" placeholder='Orna' value={editorna} onChange={(e) => setEditorna(e.target.value)} />
+                        <input type="text" name="" id="" placeholder='Collect' value={editcollect} onChange={(e) => setEditcollect(e.target.value)} />
+                        <input type="number" name="" id="" placeholder='Price' value={editprice} onChange={(e) => setEditprice(e.target.value)} />
+                        {
+                            loader
+                                ? <div className='fixed flex justify-center w-full top-[50%]'>
+                                    <CircularProgress
+                                        height="50"
+                                        width="50"
+                                        color="#000000"
+                                        ariaLabel="circular-progress-loading"
+                                        wrapperStyle={{}}
+                                        wrapperClass="wrapper-class"
+                                        visible={true}
+                                        strokeWidth={2}
+                                        animationDuration={1}
+                                    />
+                                </div>
+                                : ''
+                        }
+                        <div>
+                            <button className='py-1 px-3 bg-blue-500 font-[inter] text-white rounded-md me-2' onClick={handleClose}>Cancel</button>
+                            <button className='py-1 px-3 bg-blue-500 font-[inter] text-white rounded-md ' onClick={update}>Update</button>
+                        </div>
+
+                    </div>
+
+                </Box>
+            </Modal>
+
+            <ToastContainer />
 
         </>
     )

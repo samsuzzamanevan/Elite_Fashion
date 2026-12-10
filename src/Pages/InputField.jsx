@@ -27,8 +27,44 @@ function InputField() {
   const navigate = useNavigate()
 
   let save = () => {
+
+    if(!image){
+      toast.error("Please upload a image")
+      return
+    }
+
+    if(!code){
+      toast.error("Please enter a code number")
+      return
+    }
+
+    if(!colors){
+      toast.error("Please enter the number of colors")
+      return
+    }
+
+    if(!pant){
+      toast.error("Please enter the pant type")
+      return
+    }
+
+    if(!orna){
+      toast.error("Please enter the orna type")
+      return
+    }
+
+    if(!price){
+      toast.error("Please enter the price")
+      return
+    }
+
+    if(!collect){
+      toast.error("Please enter the collection location")
+      return
+    }
+    if(image && code && colors && pant && orna && price && collect){
+
     setLoader(true)
-    console.log(image, code, colors, pant, orna, price, collect)
     set(push(ref(db, 'informations/')), {
       Image: image,
       Code: code,
@@ -53,7 +89,7 @@ function InputField() {
           navigate("/")
         }, 3000);
       })
-      .then(()=>{
+      .catch(()=>{
         setImage(null)
         setCode('')
         setColors('')
@@ -66,7 +102,7 @@ function InputField() {
       })
   }
 
-
+  }
 
 
   let CollectImg = (e) => {

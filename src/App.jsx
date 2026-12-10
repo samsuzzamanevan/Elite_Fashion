@@ -9,7 +9,7 @@ import Products from './Pages/Products';
 import InputField from './Pages/InputField';
 import Search from './Pages/Search';
 import { getDatabase, ref, onValue } from "firebase/database";
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { informations } from './CounterSlice';
 import AllCollection from './Pages/AllCollection';
 
@@ -25,7 +25,7 @@ function App() {
           const data = snapshot
           let arr2 = []
           data.forEach(item=>{
-            arr2.push(item.val())
+            arr2.push({...item.val(),id:item.key})
           })
           dispatch(informations(arr2))
         });
@@ -34,6 +34,11 @@ function App() {
 
 
   },[])
+
+
+  
+
+
 
   const router = createBrowserRouter(
     createRoutesFromElements(

@@ -14,7 +14,7 @@ export const information = createSlice({
     reducers: {
         informations: (state,action)=>{
             state.value = action.payload
-        }
+        },
     }
 })
 
