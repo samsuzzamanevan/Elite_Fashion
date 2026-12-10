@@ -6,6 +6,11 @@ import { CircularProgress } from 'react-loader-spinner';
 import { toast, ToastContainer } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
 
+
+  // validation...
+
+
+
 function InputField() {
 
   let [image, setImage] = useState(null)
