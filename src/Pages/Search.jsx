@@ -67,7 +67,6 @@ function Search() {
     let [editorna, setEditorna] = useState('')
     let [editcollect, setEditcollect] = useState('')
     let [editprice, setEditprice] = useState('')
-    let [uploading, setUploading] = useState(false)
 
 
 
@@ -94,42 +93,16 @@ function Search() {
     let [preimg, setPreimg] = useState(null)
 
     let colimgfret = (e) => {
-        const file = e.target.files?.[0]
-
-        if (!file) {
-            return
-        }
-
-        if (!file.type.startsWith('image/')) {
-            toast.error("Please select an image file")
-            e.target.value = ''
-            return
-        }
-
-        const previewUrl = URL.createObjectURL(file)
-        setPreimg(previewUrl)
-        setUploading(true)
+        setPreimg(URL.createObjectURL(e.target.files[0]))
         let formdata = new FormData()
-        formdata.append("file", file)
+        formdata.append("file", e.target.files[0])
         formdata.append("upload_preset", 'EliteFashiion')
         fetch("https://api.cloudinary.com/v1_1/z7dn9zdp/image/upload", {
             method: "POST",
             body: formdata
         })
             .then((res) => res.json())
-            .then(res => {
-                if (!res.secure_url) {
-                    throw new Error(res.error?.message || "Image upload failed")
-                }
-                setEditimg(res.secure_url)
-            })
-            .catch(() => {
-                toast.error("Image upload failed. Please try again")
-            })
-            .finally(() => {
-                URL.revokeObjectURL(previewUrl)
-                setUploading(false)
-            })
+            .then(res => setEditimg(res.secure_url))
     }
 
     const [open, setOpen] = React.useState(false);
@@ -142,21 +115,7 @@ function Search() {
 
 
     let update = () => {
-        if (!editimg) {
-            toast.error("Please upload an image before updating")
-            return
-        }
-
-        if (!editcode || !editcolors || !editpant.trim() || !editorna.trim() || !editcollect.trim() || !editprice) {
-            toast.error("Please fill in all fields")
-            return
-        }
-
-        if (Number(editcolors) < 1 || Number(editprice) < 1) {
-            toast.error("Colors and price must be greater than zero")
-            return
-        }
-
+        console.log(editimg, editcode, editcolors, editpant, editorna, editcollect, editprice)
         setLoader(true)
 
         set(ref(db, 'informations/' + id), {
@@ -349,13 +308,7 @@ function Search() {
 
                         <div>
                             <button className='py-1 px-3 bg-blue-500 font-[inter] text-white rounded-md me-2' onClick={handleClose}>Cancel</button>
-                            <button
-                                className='py-1 px-3 bg-blue-500 font-[inter] text-white rounded-md disabled:cursor-not-allowed disabled:opacity-60'
-                                onClick={update}
-                                disabled={loader || uploading}
-                            >
-                                {uploading ? "Uploading..." : "Update"}
-                            </button>
+                            <button className='py-1 px-3 bg-blue-500 font-[inter] text-white rounded-md ' onClick={update}>Update</button>
                         </div>
 
                     </div>
