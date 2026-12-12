@@ -70,8 +70,8 @@ function Products() {
 
 
 
-      <div className=' h-[15vh] bg-blue-100 py-6 px-10'>
-        <h1 className='font-[raleway] text-[1rem] font-bold w-7/10 text-[#00000095] before before:w-1 before:h-full before:absolute relative before:bg-[#2a2424e4] before:top-0 before:-left-4 before:content-[""]' ref={heaRef}></h1>
+      <div className=' bg-blue-100 py-8 px-10'>
+        <h1 className='font-[raleway] text-[1.2rem] font-bold w-7/10 text-[#00000095] before before:w-1 before:h-full before:absolute relative before:bg-[#2a2424e4] before:top-0 before:-left-4 before:content-[""]' ref={heaRef}></h1>
       </div>
 
       <div className='flex gap-5 flex-wrap py-4 px-1.5 justify-center'>
