@@ -70,7 +70,7 @@ function Products() {
 
 
 
-      <div className=' h-[18vh] bg-blue-100 py-6 px-10'>
+      <div className=' h-[15vh] bg-blue-100 py-6 px-10'>
         <h1 className='font-[raleway] text-[1rem] font-bold w-7/10 text-[#00000095] before before:w-1 before:h-full before:absolute relative before:bg-[#2a2424e4] before:top-0 before:-left-4 before:content-[""]' ref={heaRef}></h1>
       </div>
 
