@@ -17,7 +17,7 @@ function Navbar() {
                     </div></Link>
 
                     <div>
-                        <h1 className=' font-[inter] text-3xl font-semibold text-[#fbfbfb]'>Elite_Fasion</h1>
+                        <h1 className=' font-[inter] text-3xl font-semibold text-[#fbfbfb]'>Elite_Fashion</h1>
                         <p className='font-[inter] text-base text-[#484040]'>Elegance in Every Style. </p>
                     </div>
 

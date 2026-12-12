@@ -33,7 +33,7 @@ function Products() {
 
   
 
-  let text = "Welcome, to Elite_Fasion Stock Management System"
+  let text = "Welcome, to Elite_Fashion Stock Management System"
   let heaRef = useRef()
   let count = 0;
   useEffect(() => {
