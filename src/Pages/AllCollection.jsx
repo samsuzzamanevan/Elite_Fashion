@@ -134,20 +134,22 @@ function AllCollection() {
             <Navbar />
 
             <div className={`relative`}>
-                <div className='flex flex-col gap-y-5 py-10'>
-                    {
-                        arr.map((item, index) => {
-                            return <div className='font-[inter] flex flex-wrap items-center gap-x-3 shadow-[0_0_15px_rgba(0,0,0,0.2)] py-3 justify-center w-[95%] mx-auto rounded-md' key={index} onClick={() => vCard(index)}>
-                                <h1 className='text-[20px] font-semibold'>{item.Code},</h1>
-                                <span className='text-base'>{`${item.Colors} Colors,`}</span>
-                                <span className='text-base'>{`${item.Pant} Pant,`}</span>
-                                <span className='text-base'>{`${item.Orna} Orna,`}</span>
-                                <span className='text-base'> {`from ${item.Collect},`}</span>
-                                <span className='text-base'>{`৳${item.Price}`}</span>
+
+
+                <ul className="  w-[90%] mx-auto flex flex-col gap-y-4 bg-white my-7">
+                    {arr.map((item, index) => (
+                        <li key={index} className="shadow-[0_0_15px_rgba(0,0,0,0.2)] rounded-lg flex items-center justify-between gap-3 px-4 py-2.5" onClick={() => vCard(index)}>
+                            <div>
+                                <h2 className="text-lg font-semibold text-gray-900">{item.Code}</h2>
+                                <p className="text-sm text-gray-500">
+                                    {`${item.Colors} Colors ${item.Pant} Pant ${item.Orna} Orna`}
+                                </p>
+                                <p className="text-xs text-gray-400">{`from ${item.Collect}`}</p>
                             </div>
-                        })
-                    }
-                </div>
+                            <p className="font-semibold text-gray-900">{`৳${item.Price}`}</p>
+                        </li>
+                    ))}
+                </ul>
 
 
                 {
